@@ -25,4 +25,4 @@ npm test       # sesiones separadas y guardadas
 npm run dist   # crear el instalador en dist/
 ```
 
-Para publicar una versión, cambia `version` en `package.json`, sube el cambio y crea la etiqueta `vX.Y.Z` con el mismo número. GitHub Actions la prueba en Windows y la publica.
+Cada cambio en `main` se prueba en Windows. Para publicar una versión, cambia `version` en `package.json`, sube el cambio y pulsa **Run workflow** en Actions → Probar y publicar. El repositorio debe ser público para que la app pueda descargar las actualizaciones.
