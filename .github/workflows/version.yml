@@ -1,5 +1,5 @@
 # Cada cambio en main se prueba en Windows.
-# El boton "Run workflow" prueba y ademas publica la version de package.json para las actualizaciones.
+# El boton "Run workflow" prueba y ademas publica la version de package.json para descargarla a mano.
 name: Probar y publicar
 on:
   push:
@@ -51,4 +51,4 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$VERSION" --target "$GITHUB_SHA" dist/MultiDiscord-Instalador-*.exe dist/MultiDiscord-Instalador-*.exe.blockmap dist/latest.yml --title "MultiDiscord $VERSION" --generate-notes
+        run: gh release create "$VERSION" --target "$GITHUB_SHA" dist/MultiDiscord-Instalador-*.exe --title "MultiDiscord $VERSION" --generate-notes

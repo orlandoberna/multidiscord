@@ -45,14 +45,7 @@
       "deleteAppDataOnUninstall": false,
       "artifactName": "MultiDiscord-Instalador-${version}.${ext}"
     },
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "orlandoberna",
-        "repo": "multidiscord",
-        "releaseType": "release"
-      }
-    ]
+    "publish": null
   },
   "overrides": {
     "electron-updater": {

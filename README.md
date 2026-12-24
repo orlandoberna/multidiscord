@@ -14,7 +14,7 @@ Las sesiones se guardan en `%APPDATA%\MultiDiscord`, fuera del programa: actuali
 
 - **★** marca las instancias que se abren al iniciar, de una en una y con la pausa elegida.
 - **1, 4, 9, 20** cambia cuántas se ven a la vez.
-- Cuando hay una versión nueva se descarga sola y aparece **Reiniciar para actualizar**. Si no se pulsa, se instala al cerrar la app.
+- Para actualizar, cierra la app y abre el instalador nuevo encima. Las sesiones se conservan.
 
 ## Desarrollo
 
@@ -25,4 +25,6 @@ npm test       # sesiones separadas y guardadas
 npm run dist   # crear el instalador en dist/
 ```
 
-Cada cambio en `main` se prueba en Windows. Para publicar una versión, cambia `version` en `package.json`, sube el cambio y pulsa **Run workflow** en Actions → Probar y publicar. El repositorio debe ser público para que la app pueda descargar las actualizaciones.
+Cada cambio en `main` se prueba en Windows. Para publicar una versión, cambia `version` en `package.json`, sube el cambio y pulsa **Run workflow** en Actions → Probar y publicar. Con el repositorio privado, el instalador se descarga a mano desde Releases con la sesión de GitHub iniciada.
+
+Las actualizaciones automáticas están programadas en `main.js` pero apagadas: necesitan un repositorio público en `build.publish` de `package.json`, y adjuntar también `latest.yml` y el `.blockmap` a cada versión. No se debe incluir un token de GitHub en la app para leer un repositorio privado.
