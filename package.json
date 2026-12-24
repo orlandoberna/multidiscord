@@ -1,0 +1,66 @@
+{
+  "name": "multi-discord",
+  "productName": "MultiDiscord",
+  "version": "1.1.1",
+  "description": "Varias cuentas de Discord en una sola ventana, cada una con su sesion guardada",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/sesiones.js",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "author": "MultiDiscord",
+  "build": {
+    "appId": "app.multidiscord.desktop",
+    "productName": "MultiDiscord",
+    "files": [
+      "main.js",
+      "preload.js",
+      "ui.html",
+      "ui.js",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "es",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "MultiDiscord-Instalador-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "orlandoberna",
+        "repo": "multidiscord",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/orlandoberna/multidiscord.git"
+  }
+}
